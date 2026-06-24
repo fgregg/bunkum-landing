@@ -1,0 +1,30 @@
+name: Deploy to Cloudflare Pages
+
+# The landing page is fully static (no build step) — the footer mark + the
+# /favicon.svg Pages Function are served straight from public/ and functions/.
+# So we just push public/ to the Pages project on every commit to main.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Uploads public/ and compiles functions/ (the favicon Worker).
+          command: pages deploy public --project-name=bunkum-landing --branch=main
