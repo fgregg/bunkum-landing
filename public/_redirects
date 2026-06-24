@@ -1,0 +1,11 @@
+# Slow News (the blog) moved to slownews.bunkum.us. After bunkum.us flips to this
+# landing page, these forward the blog's old URLs to their new home. ONLY actual
+# Slow News content is listed here — dated posts, feeds, and the archive.
+# (Other things that lived in the blog repo — bills/, pilot/, etc. — are handled
+# separately; see notes.) This page's own paths aren't listed, so they're served
+# normally. Each rule allows a single * wildcard, captured as :splat.
+
+/2*            https://slownews.bunkum.us/2:splat       301
+/feed.xml      https://slownews.bunkum.us/feed.xml      301
+/feed/*        https://slownews.bunkum.us/feed/:splat   301
+/archive.html  https://slownews.bunkum.us/archive.html  301
