@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Labyrinth — Forest Gregg</title>
+  <meta name="description" content="About the generative unicursal labyrinth that marks this site.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="masthead">
+      <h1 class="name"><a href="/">Forest Gregg</a></h1>
+      <nav class="props" aria-label="Other sites">
+        <a href="https://labordata.bunkum.us/">labordata</a>
+        <a href="https://notes.labordata.bunkum.us/">notes.labordata</a>
+        <a href="https://slownews.bunkum.us/">slow news</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1 class="page-title">Labyrinths</h1>
+
+    <p>These logo marks are randomly generated labyrinths (or unicursal mazes), inspired 
+    by the <a href="https://www.math.stonybrook.edu/~tony/mazes/satmaze.html">Cretan Labyrinth</a>. 
+    The marks are generated using the <a href="http://datagenetics.com/blog/december22018/index.htm">backbite algorithm</a>.</p>
+
+
+    <div class="controls">
+      <button class="regen" id="regen" type="button">↻ regenerate</button>
+    </div>
+    <div class="mark-grid" id="grid"></div>
+  </main>
+
+  <script type="module">
+    import { labyrinthSVG } from "/labyrinth.js";
+    const grid = document.getElementById("grid");
+    const mobile = window.matchMedia("(max-width: 480px)");
+    const render = () => {
+      const count = mobile.matches ? 4 : 8;   // 8 on desktop, 4 on mobile
+      grid.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const cell = document.createElement("div");
+        cell.className = "m";
+        cell.innerHTML = labyrinthSVG();
+        grid.appendChild(cell);
+      }
+    };
+    document.getElementById("regen").addEventListener("click", render);
+    mobile.addEventListener("change", render);   // re-render when crossing the breakpoint
+    render();
+  </script>
+</body>
+</html>
