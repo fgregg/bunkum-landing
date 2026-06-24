@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .card {
+    width: 1200px; height: 630px; background: #fff;
+    display: flex; align-items: center;
+    font-family: "Merriweather", Georgia, serif;
+  }
+  .mark-panel { width: 430px; flex: none; display: flex; align-items: center; justify-content: center; }
+  #mark { width: 300px; height: 300px; color: #c1121f; }
+  #mark svg { display: block; }
+  .divider { width: 2px; height: 360px; background: #c1121f; flex: none; }
+  .text { padding: 0 0 0 80px; }
+  .name { font-weight: 700; font-size: 100px; color: #1a1a1a; line-height: 1.0; letter-spacing: -0.01em; margin: 0; }
+  .tagline { font-style: italic; font-size: 46px; color: #666; margin: 28px 0 0; }
+</style></head>
+<body>
+<div class="card">
+  <div class="mark-panel"><div id="mark"></div></div>
+  <div class="divider"></div>
+  <div class="text">
+    <h1 class="name">Forest Gregg</h1>
+    <p class="tagline">organizing data</p>
+  </div>
+</div>
+<script>
+// inline copy of the shared generator (centered-goal dead-end labyrinth)
+const VIEWBOX = 100, MARGIN = 8, randomInt = (n) => Math.floor(Math.random() * n);
+const makeGrid = (c) => { const w = c*2, h = c*2; return { width:w, height:h, cellCount:w*h,
+  cellId:(x,y)=>y*w+x, cellX:(id)=>id%w, cellY:(id)=>Math.floor(id/w),
+  neighbors:(id)=>{const x=id%w,y=Math.floor(id/w),r=[];if(x>0)r.push(id-1);if(x<w-1)r.push(id+1);if(y>0)r.push(id-w);if(y<h-1)r.push(id+w);return r;} }; };
+const generatePath = (g) => {
+  const path = [];
+  for (let y=g.height-1;y>=0;y--){const row=[];for(let x=0;x<g.width;x++)row.push(g.cellId(x,y));if((g.height-1-y)%2===1)row.reverse();path.push(...row);}
+  const idx = new Array(g.cellCount); path.forEach((c,i)=>{idx[c]=i;});
+  const rev=(lo,hi)=>{while(lo<hi){[path[lo],path[hi]]=[path[hi],path[lo]];idx[path[lo]]=lo;idx[path[hi]]=hi;lo++;hi--;}};
+  const rn=(c)=>{const o=g.neighbors(c);return o[randomInt(o.length)];};
+  const bt=()=>{const last=path.length-1,at=idx[rn(path[last])];if(at<last-1)rev(at+1,last);};
+  const bh=()=>{const at=idx[rn(path[0])];if(at>1)rev(0,at-1);};
+  for(let k=0;k<g.cellCount*40;k++){bt();bh();}
+  const onBottom=(c)=>g.cellY(c)===g.height-1;
+  for(let t=0;t<8000&&!onBottom(path.at(-1));t++)bt();
+  const cx=(g.width-1)/2, cy=(g.height-1)/2, dist=(c)=>Math.hypot(g.cellX(c)-cx,g.cellY(c)-cy);
+  for(let h=0;h<12000&&dist(path[0])>1.3;h++)bh();
+  return { path, entrance: path.at(-1) };
+};
+const renderSVG = (g, {path,entrance}, {weight=6.4,color="currentColor"}={}) => {
+  const openTo=new Map(); const link=(a,b)=>{if(!openTo.has(a))openTo.set(a,new Set());openTo.get(a).add(b);};
+  path.forEach((c,i)=>{if(i>0)link(c,path[i-1]);if(i<path.length-1)link(c,path[i+1]);});
+  const isOpen=(a,b)=>openTo.get(a)?.has(b)??false;
+  const u=(VIEWBOX-2*MARGIN)/Math.max(g.width,g.height), ox=(VIEWBOX-u*g.width)/2, oy=(VIEWBOX-u*g.height)/2, W=[];
+  const wall=(a,b,cc,d)=>{W.push(`M ${(ox+a*u).toFixed(2)} ${(oy+b*u).toFixed(2)} L ${(ox+cc*u).toFixed(2)} ${(oy+d*u).toFixed(2)}`);};
+  for(let y=0;y<g.height;y++)for(let x=0;x<g.width;x++){const h=g.cellId(x,y);
+    if(x<g.width-1&&!isOpen(h,g.cellId(x+1,y)))wall(x+1,y,x+1,y+1);
+    if(y<g.height-1&&!isOpen(h,g.cellId(x,y+1)))wall(x,y+1,x+1,y+1);}
+  const ec=g.cellX(entrance);
+  for(let bx=0;bx<g.width;bx++){wall(bx,0,bx+1,0);if(bx!==ec)wall(bx,g.height,bx+1,g.height);}
+  for(let by=0;by<g.height;by++){wall(0,by,0,by+1);wall(g.width,by,g.width,by+1);}
+  return `<svg viewBox="0 0 ${VIEWBOX} ${VIEWBOX}" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="${W.join(' ')}" fill="none" stroke="${color}" stroke-width="${weight}" stroke-linecap="square" stroke-linejoin="miter"/></svg>`;
+};
+const grid = makeGrid(3);
+document.getElementById("mark").innerHTML = renderSVG(grid, generatePath(grid), {});
+</script>
+</body></html>
