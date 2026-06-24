@@ -6,6 +6,12 @@
   @font-face { font-family: "Merriweather"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/merriweather-400.woff2) format("woff2"); }
   @font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/opensans-400.woff2) format("woff2"); }
   @font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/opensans-600.woff2) format("woff2"); }
+  /* Metric-matched fallback faces: while a web font loads, the browser renders
+     the next family in the stack scaled (size-adjust) with ascent/descent
+     overrides so it occupies the SAME box as the web font -> no layout shift on
+     swap. Values computed from the real metrics (Georgia/Arial vs the webfonts). */
+  @font-face { font-family: "Merriweather Fallback"; src: local("Georgia"); size-adjust: 109.20%; ascent-override: 90.11%; descent-override: 25.00%; line-gap-override: 0.00%; }
+  @font-face { font-family: "Open Sans Fallback"; src: local("Arial"); size-adjust: 109.31%; ascent-override: 97.78%; descent-override: 26.80%; line-gap-override: 0.00%; }
 
 /* Shared styles for bunkum.us — the home page and /labyrinth.
    Page-specific blocks (home footer/mark, labyrinth grid) are scoped by class,
@@ -16,8 +22,8 @@
   --muted: #666;
   --accent: #c1121f;       /* resume red */
   --rule: #e3e3e3;
-  --serif: "Merriweather", Georgia, "Times New Roman", serif;
-  --sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: "Merriweather", "Merriweather Fallback", Georgia, "Times New Roman", serif;
+  --sans: "Open Sans", "Open Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --measure: 42rem;
 }
 

@@ -36,6 +36,12 @@
   @font-face { font-family: "Merriweather"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/merriweather-400.woff2) format("woff2"); }
   @font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/opensans-400.woff2) format("woff2"); }
   @font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/opensans-600.woff2) format("woff2"); }
+  /* Metric-matched fallback faces: while a web font loads, the browser renders
+     the next family in the stack scaled (size-adjust) with ascent/descent
+     overrides so it occupies the SAME box as the web font -> no layout shift on
+     swap. Values computed from the real metrics (Georgia/Arial vs the webfonts). */
+  @font-face { font-family: "Merriweather Fallback"; src: local("Georgia"); size-adjust: 109.20%; ascent-override: 90.11%; descent-override: 25.00%; line-gap-override: 0.00%; }
+  @font-face { font-family: "Open Sans Fallback"; src: local("Arial"); size-adjust: 109.31%; ascent-override: 97.78%; descent-override: 26.80%; line-gap-override: 0.00%; }
   /* Masthead title (Merriweather 700) inlined as a data: URI: the masthead
      text renders with zero network requests. Subset to its glyphs. */
   @font-face { font-family: "Merriweather"; font-style: normal; font-weight: 700; font-display: swap; src: url(data:font/woff2;base64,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) format("woff2"); }
@@ -44,8 +50,8 @@
     --muted: #666;
     --accent: #c1121f;       /* resume red */
     --rule: #e3e3e3;
-    --serif: "Merriweather", Georgia, "Times New Roman", serif;
-    --sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --serif: "Merriweather", "Merriweather Fallback", Georgia, "Times New Roman", serif;
+    --sans: "Open Sans", "Open Sans Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --measure: 42rem;
   }
   * { box-sizing: border-box; }
