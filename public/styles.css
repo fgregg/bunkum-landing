@@ -1,3 +1,12 @@
+  /* Self-hosted fonts (subset of Google's OFL families, latin range). Same
+     origin -> no fonts.googleapis.com CSS request and no fonts.gstatic.com
+     connection on the critical path. Weights pared to what's actually used:
+     Merriweather 400 (body), Open Sans 400 (footer) + 600 (nav/links/button).
+     The Merriweather 700 title face is inlined as a data: URI by each page. */
+  @font-face { font-family: "Merriweather"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/merriweather-400.woff2) format("woff2"); }
+  @font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/opensans-400.woff2) format("woff2"); }
+  @font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/opensans-600.woff2) format("woff2"); }
+
 /* Shared styles for bunkum.us — the home page and /labyrinth.
    Page-specific blocks (home footer/mark, labyrinth grid) are scoped by class,
    so they're simply inert on the page that doesn't use them. */

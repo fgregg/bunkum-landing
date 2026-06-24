@@ -23,11 +23,126 @@
   <!-- Favicon: a freshly generated unicursal labyrinth, served by functions/favicon.svg.js -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Critical CSS inlined so the landing page renders without a round-trip for
+       /styles.css. This is the subset of public/styles.css the home page uses
+       (the /labyrinth grid rules are omitted). Keep in sync with styles.css;
+       /labyrinth and /thoughts/* still load the external file. -->
+  <style>
+  /* Self-hosted fonts (subset of Google's OFL families, latin range). Same
+     origin -> no fonts.googleapis.com CSS request and no fonts.gstatic.com
+     connection on the critical path. Weights pared to what's actually used:
+     Merriweather 400 (body), Open Sans 400 (footer) + 600 (nav/links/button).
+     The Merriweather 700 title face is inlined as a data: URI below. */
+  @font-face { font-family: "Merriweather"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/merriweather-400.woff2) format("woff2"); }
+  @font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/opensans-400.woff2) format("woff2"); }
+  @font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/opensans-600.woff2) format("woff2"); }
+  /* Masthead title (Merriweather 700) inlined as a data: URI: the masthead
+     text renders with zero network requests. Subset to its glyphs. */
+  @font-face { font-family: "Merriweather"; font-style: normal; font-weight: 700; font-display: swap; src: url(data:font/woff2;base64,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) format("woff2"); }
+  :root {
+    --ink: #1a1a1a;
+    --muted: #666;
+    --accent: #c1121f;       /* resume red */
+    --rule: #e3e3e3;
+    --serif: "Merriweather", Georgia, "Times New Roman", serif;
+    --sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --measure: 42rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--serif);
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.7;
+    font-size: 1.0625rem;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+  header { border-bottom: 2px solid var(--accent); margin-bottom: 2.5rem; }
+  .masthead {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 2rem 1.5rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+  @media (min-width: 48rem) {
+    .wrap,
+    .masthead {
+      margin-left: calc((100% - var(--measure)) / 3);
+      margin-right: auto;
+    }
+  }
+  .name {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 5vw, 2.4rem);
+    letter-spacing: -0.01em;
+    margin: 0;
+    line-height: 1.1;
+  }
+  .name a { color: var(--ink); }
+  .name a:hover { text-decoration: none; }
+  nav.props {
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+  nav.props a { color: var(--muted); }
+  nav.props a:hover { color: var(--accent); text-decoration: none; }
+  main { padding-bottom: 1rem; }
+  main p { margin: 0 0 1.4rem; }
+  footer.wrap {
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    padding-bottom: 5rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .contact a { font-weight: 600; }
+  .mark { flex: none; width: 64px; height: 64px; color: var(--accent); }
+  .mark svg { display: block; }
+  .mark-link { flex: none; display: block; }
+  .mark-link:hover .mark { opacity: 0.72; }
+  @media (max-width: 480px) {
+    nav.props {
+      flex-wrap: nowrap;
+      gap: 0.8rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+    }
+  }
+  </style>
 
-  <link rel="stylesheet" href="/styles.css">
+  <!-- The home page inlines its CSS, but the footer mark links to /labyrinth,
+       which loads /styles.css. Prefetch it (low priority, for the *next*
+       navigation — not preload, which is for the current page) so a click
+       through paints from cache. -->
+  <link rel="prefetch" href="/styles.css" as="style">
 </head>
 <body itemscope itemtype="https://schema.org/Person">
   <link itemprop="url" href="https://bunkum.us/">

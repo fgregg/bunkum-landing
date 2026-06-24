@@ -1,0 +1,28 @@
+# Early Hints (103) source for the HTML pages.
+#
+# Cloudflare's Early Hints harvests `preload`/`preconnect` Link headers from the
+# response and replays them as a 103 before the 200 HTML. We set them explicitly
+# here rather than relying on CF's automatic <link>-tag harvesting (which only
+# picked up one preconnect and never the stylesheet — rel="stylesheet" isn't
+# harvested). Fonts are now self-hosted (see public/fonts/), so there are no
+# Google origins to preconnect; instead we preload the same-origin woff2 that
+# above-the-fold text needs. The 700 title face is inlined as a data: URI in the
+# HTML, so it never needs a preload. Scoped to HTML routes so we don't emit a
+# 103 on assets.
+
+/
+  Link: </fonts/merriweather-400.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
+  Link: </fonts/opensans-600.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
+
+/labyrinth
+  Link: </styles.css>; rel=preload; as=style
+  Link: </fonts/merriweather-400.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
+  Link: </fonts/opensans-600.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
+
+/thoughts/shared_services
+  Link: </styles.css>; rel=preload; as=style
+  Link: </fonts/merriweather-400.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
+
+# Self-hosted fonts never change under a given name — cache them hard.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
