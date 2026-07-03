@@ -23,6 +23,28 @@
   <!-- Favicon: a freshly generated unicursal labyrinth, served by functions/favicon.svg.js -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
+  <!-- Canonical author identity. One schema.org Person for Forest Gregg, keyed by
+       ORCID, with the sameAs cross-references living here (the authoritative
+       home). Other sites — e.g. the svo.bunkum.us datasets — reference this same
+       @id and don't repeat the sameAs list. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://orcid.org/0009-0001-8330-9219",
+    "name": "Forest Gregg",
+    "url": "https://bunkum.us/",
+    "email": "mailto:fgregg@bunkum.us",
+    "sameAs": [
+      "https://orcid.org/0009-0001-8330-9219",
+      "https://scholar.google.com/citations?user=QncfcUsAAAAJ",
+      "https://github.com/fgregg",
+      "https://www.linkedin.com/in/forest-gregg/",
+      "https://bsky.app/profile/bunkum.us"
+    ]
+  }
+  </script>
+
   <!-- Critical CSS inlined so the landing page renders without a round-trip for
        /styles.css. This is the subset of public/styles.css the home page uses
        (the /labyrinth grid rules are omitted). Keep in sync with styles.css;

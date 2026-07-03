@@ -9,3 +9,9 @@
 /feed.xml      https://slownews.bunkum.us/feed.xml      301
 /feed/*        https://slownews.bunkum.us/feed/:splat   301
 /archive.html  https://slownews.bunkum.us/archive.html  301
+
+# The SVO book companion + data compilation moved to its own subdomain
+# (svo.bunkum.us). Forward the old /svo paths. Most-specific first.
+/svo/data/*    https://svo.bunkum.us/data/:splat         301
+/svo/*         https://svo.bunkum.us/:splat              301
+/svo           https://svo.bunkum.us/                    301
