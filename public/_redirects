@@ -4,10 +4,15 @@
 # (Other things that lived in the blog repo — bills/, pilot/, etc. — are handled
 # separately; see notes.) This page's own paths aren't listed, so they're served
 # normally. Each rule allows a single * wildcard, captured as :splat.
+#
+# slownews serves extensionless canonical URLs (the .html form 308-redirects to
+# it). Dated posts match either form via the /2* splat, but the archive needs
+# both spelled out: the canonical /archive and the legacy /archive.html.
 
 /2*            https://slownews.bunkum.us/2:splat       301
 /feed.xml      https://slownews.bunkum.us/feed.xml      301
 /feed/*        https://slownews.bunkum.us/feed/:splat   301
+/archive       https://slownews.bunkum.us/archive       301
 /archive.html  https://slownews.bunkum.us/archive.html  301
 
 # The SVO book companion + data compilation moved to its own subdomain
